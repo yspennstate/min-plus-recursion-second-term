@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{The logarithmic correction to the mean in the critical min-plus recursion}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X_0=1$ and let $X_{n+1}$ be the sum or the minimum, with probability one half each, of two independent copies of $X_n$. Auffinger and Cable proved that $\E\log X_n$ is asymptotic to $(2\pi/(3\sqrt3))\sqrt n$. We prove that
+\[
+ \E\log X_n=\frac{2\pi}{3\sqrt3}\sqrt n-\frac{3\zeta(3)}{\pi^2}\log n+O(1),
+\]
+where $\zeta$ is the Riemann zeta function. The proof compares the distribution functions of $\log X_n$ from both sides with explicit families that are moved by one step of the recursion in a controlled way. It also gives the quantiles of $\log X_n$ with the same logarithmic correction, up to an error that is uniform in $n$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\leavevmode\phantomsection\label{def:model}Let $X_0=1$. Given the law of $X_n$, take two independent copies $A$ and $B$ of $X_n$ and let $X_{n+1}$ be $A+B$ or $\min(A,B)$ with probability $1/2$ each, the choice being independent of $(A,B)$. \phantomsection\label{def:prob}We write $\Prob$ for probability and $\E$ for expectation. All logarithms are natural. \phantomsection\label{def:zeta}For $q>1$ we write $\zeta(q)=\sum_{j\ge1}j^{-q}$.
+
+This is the value at the root of a binary tree of depth $n$ whose leaves carry the value one and whose internal vertices carry independent fair choices between addition and minimum. \phantomsection\label{def:distance}It also has the law of the graph distance $D_n(1/2)$ between the two terminals of the critical random series--parallel graph of Hambly and Jordan, see \cite[(1.1)]{cdds}. Auffinger and Cable \cite[Theorem 1]{ac} studied the problem, which they attribute to Pemantle, and proved that
+\[
+ \frac{\log X_n}{\sqrt{\pi^2n/3}}\longrightarrow \mathrm{Beta}(2,1)
+\]
+\phantomsection\label{def:beta}in distribution, where $\mathrm{Beta}(2,1)$ is the law on $[0,1]$ with distribution function $t^2$. Their Corollary 1 gives the leading term of the mean,
+\[
+ \lim_{n\to\infty}\frac{\E\log X_n}{\sqrt n}=\frac{2\pi}{3\sqrt3}.
+\]
+
+The next order is the subject of a remark in a Monte Carlo study of this recursion by Mendon\c ca. There, finite-depth values of $\E\log X_n/\sqrt n$ are extrapolated, the result is found to depend on the assumed form of the correction, and one reads \cite[Appendix A.3]{m}:
+\begin{quote}
+``The data are quantitatively consistent with the asymptote at the few-percent level once curvature is allowed; the subleading exponent is itself a research question.''
+\end{quote}
+This is a question raised in passing and not a formulated conjecture. The following theorem determines the second term.
+
+\begin{theorem}\leavevmode\phantomsection\label{th:main}
+As $n\to\infty$,
+\begin{equation}\label{eq:main}
+ \E\log X_n=\frac{2\pi}{3\sqrt3}\sqrt n-\frac{3\zeta(3)}{\pi^2}\log n+O(1).
+\end{equation}
+\end{theorem}
+
+\leavevmode\phantomsection\label{def:bigo}Here $O(1)$ denotes a quantity bounded uniformly in $n\ge1$. Consequently
+\[
+ \frac{\E\log X_n}{\sqrt n}=\frac{2\pi}{3\sqrt3}-\frac{3\zeta(3)}{\pi^2}\,\frac{\log n}{\sqrt n}+O(n^{-1/2}),
+\]
+so the first correction to the normalized mean is of order $n^{-1/2}\log n$, and it is negative. The three extrapolation forms compared in \cite[Table 7]{m} contain no logarithmic term.
+
+\subsection*{Relation to earlier work}
+The argument of \cite{ac} rests on the monotonicity of the recursion for distribution functions and on explicit super- and subsolutions. Morfe \cite{morfe} treats a general class of such recursions by showing convergence of rescaled distribution functions to viscosity solutions of a limiting equation. In particular, \cite[Corollary 3]{morfe} extends the limit law above to general initial laws. Chen, Duquesne and Shi \cite{cds} treat a general class of homogeneous recursions, including the effective resistance of the critical series--parallel graph, where the scale is $n^{1/3}$. \phantomsection\label{def:seriesp}Away from criticality, Chen, Derrida, Duquesne and Shi \cite[Theorem 1]{cdds} showed that for series probability $p>1/2$ the exponential growth rate of $\E D_n(p)$ behaves like $\sqrt{\zeta(2)(p-1/2)}$ as $p\downarrow1/2$.
+
+The formal small-gradient expansion in \cite[(15)]{morfe} has a term proportional to the gradient squared, followed by a term involving the second derivative. For the present recursion, expanding \eqref{eq:integral} in the same way gives formally $F-TF=(\zeta(2)/2)f^2-\zeta(3)ff'+\cdots$ for a smooth density $f=F'$, and these are the two constants behind \eqref{eq:main}. The limit theorems quoted above concern the order $n^{1/2}$. To obtain \eqref{eq:main} we need comparison functions whose quantiles are accurate to a bounded error, including near the two ends of their supports.
+
+\subsection*{The idea of the proof}
+Let $T$ be the map that sends the distribution function of $\log X_n$ to that of $\log X_{n+1}$. It preserves the pointwise order, and $F-TF$ is given by an integral over the region where $a,b\ge0$ and $e^{-a}+e^{-b}>1$. Its area is $\zeta(2)$, and the mean of $a$ over it is $c=\zeta(3)/\zeta(2)$. We look for distribution functions indexed by a scale $L$ whose value at the quantile level $t^2$ is attained near the point $s=Lt$ in a suitable coordinate, and for which one application of $T$ changes $L^2$ into $L^2+2\zeta(2)$. Choosing the density at this point proportional to $s+c$ cancels the first-order effect of the shifts $a$ and $b$. A density $2(s+c)/L^2$ at the level $s^2/L^2$ means that the quantile $y$ satisfies $dy/ds=s/(s+c)$, so that $y=s-c\log s+O(1)$. Averaging over $t$ turns $s$ into $2L/3$ and $c\log s$ into $c\log L$, up to bounded terms. The work lies in making two such families satisfy exact one-sided inequalities: one needs an exponential upper tail (Section~\ref{sec:upper}), the other an atom at zero and a control of the region near the upper end of its support (Section~\ref{sec:lower}). Section~\ref{sec:proof} integrates the resulting quantile bounds.
+
+\section{The recursion for distribution functions}\label{sec:threshold}
+\leavevmode\phantomsection\label{def:F}Write $F_n(y)=\Prob(\log X_n\le y)$ for $y\in\R$. \phantomsection\label{def:T}For any distribution function $F$ on $\R$, let $U,V$ be independent with distribution function $F$, and let $TF$ be the distribution function of the variable equal to $\min(U,V)$ or $\log(e^U+e^V)$ with probability $1/2$ each. Then $F_{n+1}=TF_n$. \phantomsection\label{def:quant}The quantile function is $F^{-1}(v)=\inf\{y:F(y)\ge v\}$, $0<v<1$.
+
+\begin{lemma}\leavevmode\phantomsection\label{lem:basic}
+If $F\le G$ everywhere, then $TF\le TG$. For every distribution function $F$ and every $y\in\R$,
+\begin{equation}\label{eq:drop}
+ F(y)-TF(y)=\tfrac12\Prob\{U,V\le y,\ e^{U-y}+e^{V-y}>1\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $F\le G$, then $F^{-1}\ge G^{-1}$. Apply both quantile functions to the same two independent uniform variables and use the same choice of operation. Both operations are nondecreasing in each argument, so the output built from $F$ is at least the output built from $G$. This gives $TF\le TG$.
+
+\leavevmode\phantomsection\label{def:ind}For \eqref{eq:drop}, note that $\ind\{\min(U,V)\le y\}+\ind\{\max(U,V)\le y\}=\ind\{U\le y\}+\ind\{V\le y\}$, where $\ind$ denotes an indicator. Hence $\frac12\Prob\{\min(U,V)\le y\}+\frac12\Prob\{\max(U,V)\le y\}=F(y)$. The event $\{\log(e^U+e^V)\le y\}$ is the part of $\{\max(U,V)\le y\}$ on which $e^{U-y}+e^{V-y}\le1$. Subtracting gives \eqref{eq:drop}, with or without atoms.
+\end{proof}
+
+For integer thresholds and $n\le 8$, the identity \eqref{eq:drop} applied to $F_n$ is also confirmed in exact integer arithmetic by the accompanying script \texttt{code/check\_identity.py}. The proofs do not use this computation.
+
+\leavevmode\phantomsection\label{def:region}Put
+\[
+ \D=\{(a,b)\in[0,\infty)^2:e^{-a}+e^{-b}>1\},\qquad Z=|\D|,\qquad
+ \avg{\phi}=\frac1Z\int_{\D}\phi(a,b)\,da\,db,
+\]
+where $|\D|$ is the area of $\D$. \phantomsection\label{def:density}If $F$ is absolutely continuous with density $f$, the substitution $a=y-U$, $b=y-V$ turns \eqref{eq:drop} into
+\begin{equation}\label{eq:integral}
+ F(y)-TF(y)=\frac Z2\avg{f(y-a)f(y-b)}.
+\end{equation}
+
+\begin{lemma}\leavevmode\phantomsection\label{lem:region}
+The section of $\D$ at $a>0$ is the interval $0\le b<w(a)$, where
+\[
+ w(a)=-\log(1-e^{-a})=\sum_{j\ge1}\frac{e^{-ja}}{j}.
+\]
+Moreover $Z=\zeta(2)=\pi^2/6$,
+\[
+ c:=\avg{a}=\avg{b}=\frac{\zeta(3)}{Z}\in(0,1),\qquad\avg{a^2}=\frac{2\zeta(4)}{Z},
+\]
+and $\avg{e^{\eta(a+b)}}<\infty$ for $0\le\eta<1/2$.
+\end{lemma}
+\begin{proof}
+The description of the section is immediate. \phantomsection\label{def:ij}Since the terms are nonnegative, $\int_0^\infty a^iw(a)\,da=\sum_{j\ge1}j^{-1}\int_0^\infty a^ie^{-ja}\,da=i!\,\zeta(i+2)$ for $i=0,1,2$. This gives $Z$, $c$ and $\avg{a^2}$, and the bound $c<1$ follows from $\zeta(3)<\zeta(2)$. By the Cauchy--Schwarz inequality and symmetry, $\avg{e^{\eta(a+b)}}\le\avg{e^{2\eta a}}=Z^{-1}\int_0^\infty e^{2\eta a}w(a)\,da$. The function $w$ has an integrable singularity at zero and $w(a)=O(e^{-a})$ at infinity, so the integral is finite when $2\eta<1$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:scale}Throughout, $L>0$ is a scale parameter, $L_+=\sqrt{L^2+2Z}$ is the next scale, and $t\in(0,1)$ parametrizes the quantile level $t^2$. \phantomsection\label{def:pos}We write $x_+=\max(x,0)$. Note the identity
+\[
+ \avg{(s+c-a)(s+c-b)}=s^2+\avg{ab}-c^2,\qquad s\in\R,
+\]
+in which the term linear in $s$ has cancelled.
+
+\section{An upper bound on the mean}\label{sec:upper}
+\leavevmode\phantomsection\label{def:g}For a parameter $D>0$ and $s\ge0$ set
+\[
+ g(s)=s-c\log\Bigl(1+\frac{s}{D+c}\Bigr),\qquad u(s)=g'(s)=\frac{s+D}{s+D+c},\qquad m(s)=\frac{s}{u(s)}=s+\frac{cs}{s+D}.
+\]
+Note that $0<u<1$, that $u$ is increasing and that $m'\ge1$.
+
+\begin{lemma}\leavevmode\phantomsection\label{lem:moment}
+There is $D_0>0$ such that $\avg{\pos{m(s)-a}^2}\le s^2$ for all $D\ge D_0$ and $s\ge0$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:norm}Let $\|\phi\|=\avg{\phi^2}^{1/2}$ and, for $s>0$, let $\rho(s)=s-\|\pos{s-a}\|$. The function $\rho$ is continuous, and it is positive because $a>0$ almost everywhere on $\D$. As $s\downarrow0$, the functions $\pos{s-a}^2/s^2$ are bounded by one and tend to zero almost everywhere, so $\rho(s)/s\to1$. For large $s$ we use
+\[
+ s^2-2as\le\pos{s-a}^2\le(s-a)^2 ,
+\]
+which gives $s^2-2cs\le\avg{\pos{s-a}^2}\le s^2-2cs+\avg{a^2}$ and hence $\rho(s)=c+O(1/s)$. Since $c>0$, the function $cs/\rho(s)-s$ is bounded near zero and at infinity, hence bounded on $(0,\infty)$. Let $D_0$ be a positive upper bound. For $D\ge D_0$ we have $cs/\rho(s)-s\le D$, that is, $m(s)-s=cs/(s+D)\le\rho(s)$. By the triangle inequality,
+\[
+ \|\pos{m(s)-a}\|\le\|\pos{s-a}\|+m(s)-s\le s .
+\]
+Both sides vanish at $s=0$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:G}Let $K>0$ and let $G_L$ be the distribution function with quantiles
+\begin{equation}\label{eq:qu}
+ G_L^{-1}(t^2)=g(Lt)-K\log(1-t),\qquad 0<t<1.
+\end{equation}
+The right side increases from zero to infinity. \phantomsection\label{def:s}Thus $G_L$ is continuous, it vanishes on $(-\infty,0]$, and $G_L(y)=s^2/L^2$ for $y>0$, where $s\in(0,L)$ solves $y=g(s)-K\log(1-s/L)$. The logarithm in \eqref{eq:qu} produces an exponential upper tail.
+
+\begin{lemma}\leavevmode\phantomsection\label{lem:upper}
+There are constants $K>2$, $D>0$ and $L_0$ such that $TG_L\ge G_{L_+}$ for all $L\ge L_0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:region} and dominated convergence, we may choose $K$ so large that $\avg{e^{(a+b)/K}}\le 5/4$. Then choose $D\ge D_0$ so large that $(1+c/D)^2\le 6/5$. Thus
+\begin{equation}\label{eq:choice}
+ (1+c/D)^2\avg{e^{(a+b)/K}}\le\frac32 .
+\end{equation}
+For $y\le0$ we have $G_{L_+}(y)=0$ and there is nothing to prove. Fix $y>0$ and let $s=s(y,L)$ be as above. \phantomsection\label{def:kdp}Put
+\[
+ k=\frac{K}{L-s},\qquad d=\frac{u(s)}{u(s)+k},\qquad p=1-d=\frac{k}{u(s)+k}.
+\]
+Implicit differentiation of $y=g(s)-K\log(L-s)+K\log L$ gives
+\[
+ \partial_ys=\frac1{u(s)+k},\qquad\partial_Ls=\frac{sp}{L}.
+\]
+Consequently $G_L$ has the density
+\begin{equation}\label{eq:der}
+ f_L(y)=\frac{2s\,\partial_ys}{L^2}=\frac{2m(s)d}{L^2}\quad(y>0),\qquad f_L(y)=0\quad(y<0),
+\end{equation}
+and $\partial_LG_L(y)=2s\,\partial_Ls/L^2-2s^2/L^3=-2s^2d/L^3$.
+
+\emph{The change in the scale.} At fixed $y$, both $s$ and $L-s$ are nondecreasing in $L$, since $0\le\partial_Ls<1$. Hence $u(s)$ increases, $k$ decreases, $d$ is nondecreasing and so is $s^2d$. Integrating $\partial_LG_L(y)$ over $[L,L_+]$ therefore gives
+\begin{equation}\label{eq:timed}
+ G_L(y)-G_{L_+}(y)\ge s^2d\,\bigl(L^{-2}-L_+^{-2}\bigr)=\frac{2Z}{L^4}\,s^2d\,\frac{L^2}{L^2+2Z}.
+\end{equation}
+
+\emph{The density at shifted points.} \phantomsection\label{def:shift}For $0\le a<y$ let the subscript $a$ denote the quantity evaluated at $y-a$ instead of $y$. Since $dy/ds=u(s)+k$ is increasing in $s$, we have $a\le(s-s_a)(u(s)+k)$, so that $s-s_a\ge a/(u(s)+k)=ad/u(s)\ge ad$. As $m'\ge1$, this gives $m(s_a)\le m(s)-ad$. Further,
+\[
+ a=g(s)-g(s_a)+K\log\frac{L-s_a}{L-s}\ge K\log\frac{L-s_a}{L-s},
+\]
+so $k_a\ge ke^{-a/K}$, while $u(s_a)\le u(s)$. Hence
+\[
+ \frac{d_a}{d}=\frac{1+k/u(s)}{1+k_a/u(s_a)}\le\frac{1+k/u(s)}{1+(k/u(s))e^{-a/K}}=\frac1{d+pe^{-a/K}}\le d+pe^{a/K}.
+\]
+The last inequality follows from $(d+pe^{-a/K})(d+pe^{a/K})\ge(d+p)^2=1$. Writing $m=m(s)$, we conclude from \eqref{eq:der} that
+\[
+ f_L(y-a)\le\frac{2d}{L^2}\,\pos{m-da}\,(d+pe^{a/K}).
+\]
+This also holds for $a\ge y$, where $f_L(y-a)$ is zero (the point $a=y$ has measure zero).
+
+\emph{The drop.} \phantomsection\label{def:ab}For $\alpha,\beta\ge1$,
+\[
+ d+p\alpha\beta-(d+p\alpha)(d+p\beta)=dp\,(\alpha-1)(\beta-1)\ge0 .
+\]
+Apply this with $\alpha=e^{a/K}$, $\beta=e^{b/K}$ and abbreviate $\Pi=\pos{m-da}\pos{m-db}$. By \eqref{eq:integral},
+\[
+ G_L(y)-TG_L(y)\le\frac{2Z}{L^4}d^2\avg{\Pi\,\bigl(1+p(e^{(a+b)/K}-1)\bigr)} .
+\]
+By symmetry and the inequality of the means, $\avg{\Pi}\le\avg{\pos{m-da}^2}$. The function $d\mapsto\avg{\pos{m-da}^2}$ is convex on $[0,1]$, so by Lemma~\ref{lem:moment}
+\[
+ \avg{\pos{m-da}^2}\le d\avg{\pos{m-a}^2}+p\,m^2\le ds^2+pm^2 .
+\]
+In the remaining term we use $\Pi\le m^2$. Adding the two bounds,
+\[
+ G_L(y)-TG_L(y)\le\frac{2Z}{L^4}d^2\Bigl(ds^2+pm^2\avg{e^{(a+b)/K}}\Bigr).
+\]
+Since $m\le(1+c/D)s$, \eqref{eq:choice} bounds the parenthesis by $s^2(d+3p/2)=s^2(1+p/2)$. Finally $d(1+p/2)=(1-p)(1+p/2)\le1-p/2$, so that
+\[
+ G_L(y)-TG_L(y)\le\frac{2Z}{L^4}\,d\,s^2\Bigl(1-\frac p2\Bigr).
+\]
+Since $u\le1$ and $L-s\le L$, we have $p=K/(K+u(s)(L-s))\ge K/(K+L)$. Hence $p/2\ge 2Z/(L^2+2Z)$ for all $L$ large enough, uniformly in $y$. Comparison with \eqref{eq:timed} gives $G_L(y)-TG_L(y)\le G_L(y)-G_{L_+}(y)$.
+\end{proof}
+
+\section{A lower bound on the mean}\label{sec:lower}
+\leavevmode\phantomsection\label{def:h}Let $J\ge1$ and $H>0$, to be chosen, let $h$ solve
+\[
+ h(0)=H,\qquad h'=1+\frac ch+\frac J{h^2}\quad\text{on }[0,\infty),
+\]
+and let $M(s)=s+c+J/s$ for $s>0$. The solution is defined for all $y\ge0$, is increasing with $h'\ge1$, and tends to infinity. \phantomsection\label{def:B}For $L\ge H$ put $b_L=h^{-1}(L)$ and
+\[
+ B_L(y)=\begin{cases}0,&y<0,\\ \min\{1,h(y)^2/L^2\},&y\ge0.\end{cases}
+\]
+This is the distribution function of a law on $[0,b_L]$ with an atom of mass $H^2/L^2$ at zero.
+
+\leavevmode\phantomsection\label{def:constants}Let $C_0=32\avg{a+a^2}$. Since $w(a)$ grows only logarithmically at zero and decays exponentially, $\sup_{a>0}a^{1/4}w(a)$ is finite. Hence there is a constant $C_1$ with
+\begin{equation}\label{eq:strip}
+ P_\delta:=\avg{\ind\{\min(a,b)<\delta\}}\le\frac2Z\int_0^\delta w(a)\,da\le C_1\delta^{3/4}\qquad(\delta\ge0).
+\end{equation}
+\phantomsection\label{def:ctwo}Put $C_2=\sup_{z\ge0}(4C_1z^{3/4}-z/Z)<\infty$. We now fix
+\begin{equation}\label{eq:JH}
+ J\ge\max\Bigl\{1,\frac{c^2+4C_0+1}{2}\Bigr\},\qquad H\ge\max\{2J,\,2(c+1),\,C_2\}.
+\end{equation}
+
+\begin{lemma}\leavevmode\phantomsection\label{lem:lower}
+Under \eqref{eq:JH}, $TB_L\le B_{L_+}$ for all $L\ge H$.
+\end{lemma}
+\begin{proof}
+For $y<0$ both sides vanish, because $TB_L$ is the law of a nonnegative variable. For $y\ge b_{L_+}$ we have $B_{L_+}(y)=1$. Let $0\le y<b_{L_+}$.
+
+\emph{A continuous extension.} \phantomsection\label{def:tilde}Extend $h$ to the left of zero by the same differential equation until it reaches the value $H/2$, then linearly with slope one down to zero, and by zero further to the left. Then $\widetilde B_L=\min\{1,h^2/L^2\}$ is a continuous distribution function on $\R$, and $B_L$ is the law of $\max(\widetilde U,0)$ when $\widetilde U$ has distribution function $\widetilde B_L$. By \eqref{eq:JH}, on the part where the differential equation holds, $c/h+J/h^2\le(c+1)/h\le1$. Hence $0\le h'\le2$ almost everywhere on $\R$. For $y\ge0$, replacing negative inputs by zero keeps both of them at most $y$ and can only increase the sum of their exponentials. By \eqref{eq:drop},
+\begin{equation}\label{eq:compare}
+ B_L(y)-TB_L(y)\ge\widetilde B_L(y)-T\widetilde B_L(y).
+\end{equation}
+
+\emph{The density.} \phantomsection\label{def:R}The density of $\widetilde B_L$ is $2R(x)/L^2$ for $x<b_L$, where $R=hh'$, and it is zero for $x>b_L$. \phantomsection\label{def:claim}We claim that for $x\ge0$, $s=h(x)$ and almost every $v\ge0$,
+\begin{equation}\label{eq:back}
+ R(x-v)\ge\pos{M(s)-\Lambda_s(v)},\qquad\Lambda_s(v)=v+\frac{32(v+v^2)}{s}.
+\end{equation}
+\phantomsection\label{def:Lambda}Note that $s\ge H$. Suppose first that $v\le s/4$. Since $h'\le2$, we have $h\ge s/2\ge H/2$ on $[x-v,x]$, so the differential equation holds there and $R(x-v)=M(h(x-v))$. Since $h\ge H/2\ge J$ on this interval, $h'=1+(c+J/h)/h\le1+2(c+1)/s$, and therefore $s-h(x-v)\le(1+2(c+1)/s)v$. Also $0\le M'(z)=1-J/z^2\le1$ for $z\ge H/2$. Hence
+\[
+ M(s)-R(x-v)\le s-h(x-v)\le v+\frac{2(c+1)v}{s}\le\Lambda_s(v),
+\]
+because $c<1$. Suppose next that $v>s/4$. Then $\Lambda_s(v)>32v^2/s>2s$, while $M(s)=s+c+J/s\le 2s$ by \eqref{eq:JH}. So the right side of \eqref{eq:back} vanishes, and $R\ge0$.
+
+\emph{The drop.} Let $x=\min(y,b_L)$, $s=h(x)$, $\delta=y-x$ and $M=M(s)$. In \eqref{eq:integral} for $\widetilde B_L$, keep only $a,b\ge\delta$, and apply \eqref{eq:back} with $v=a-\delta$ and $v=b-\delta$. \phantomsection\label{def:zz}For $z_1,z_2\ge0$ one has $\pos{M-z_1}\pos{M-z_2}\ge M^2-M(z_1+z_2)$. Since $\Lambda_s$ is increasing, \eqref{eq:compare} yields
+\[
+ \frac{L^4}{2Z}\bigl(B_L(y)-TB_L(y)\bigr)\ge\avg{\ind\{a,b\ge\delta\}\,\bigl(M^2-M(\Lambda_s(a)+\Lambda_s(b))\bigr)}.
+\]
+The average of the first term is $M^2(1-P_\delta)$. Extending the negative terms to all of $\D$ can only decrease the right side. Since $\avg{\Lambda_s(a)}=c+C_0/s$, we get
+\[
+ \frac{L^4}{2Z}\bigl(B_L(y)-TB_L(y)\bigr)\ge M^2-2M\Bigl(c+\frac{C_0}{s}\Bigr)-M^2P_\delta .
+\]
+Here $M^2-2cM=(M-c)^2-c^2=(s+J/s)^2-c^2\ge s^2+2J-c^2$ and $2MC_0/s\le4C_0$. By \eqref{eq:JH},
+\begin{equation}\label{eq:lowint}
+ \frac{L^4}{2Z}\bigl(B_L(y)-TB_L(y)\bigr)\ge s^2+1-M^2P_\delta .
+\end{equation}
+
+\emph{Below the old endpoint.} Let $0\le y\le b_L$. Then $\delta=0$, $P_\delta=0$, and
+\[
+ \frac{L^4}{2Z}\bigl(B_L(y)-B_{L_+}(y)\bigr)=s^2\frac{L^2}{L^2+2Z}\le s^2 .
+\]
+Together with \eqref{eq:lowint} this gives $TB_L(y)\le B_{L_+}(y)$.
+
+\emph{Between the two endpoints.} Let $b_L<y<b_{L_+}$. Then $s=L$, $\delta=y-b_L>0$, $B_L(y)=1$ and $L+\delta\le h(y)<L_+$, since $h'\ge1$. The quantity to be dominated is
+\[
+ \frac{L^4}{2Z}\Bigl(1-\frac{h(y)^2}{L_+^2}\Bigr)=\frac{L^4}{L^2+2Z}\Bigl(1-\frac{h(y)^2-L^2}{2Z}\Bigr).
+\]
+The last factor is nonnegative, and $h(y)^2-L^2\ge2L\delta$. Hence the quantity is at most $L^2(1-L\delta/Z)=L^2-L^3\delta/Z$. By \eqref{eq:lowint} it suffices that $M(L)^2P_\delta-L^3\delta/Z\le1$. Now $M(L)\le2L$, so by \eqref{eq:strip}, with $z=L^4\delta$,
+\[
+ M(L)^2P_\delta-\frac{L^3\delta}{Z}\le 4C_1L^2\delta^{3/4}-\frac{L^3\delta}{Z}=\frac1L\Bigl(4C_1z^{3/4}-\frac zZ\Bigr)\le\frac{C_2}{L}\le1,
+\]
+because $L\ge H\ge C_2$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+Choose $K$ and $D$ as in Lemma~\ref{lem:upper}, choose $J$ as in \eqref{eq:JH}, and then choose $H$ satisfying \eqref{eq:JH} and $H\ge L_0$. \phantomsection\label{def:Ln}Let $L_n=\sqrt{H^2+2Zn}$, so that $L_{n+1}=(L_n)_+$.
+
+\leavevmode\phantomsection\label{def:sandwich}Since $X_0=1$, the function $F_0$ is that of the point mass at zero. We have $b_H=0$, so $B_H=F_0$, and $G_H\le F_0$ because $G_H$ vanishes on $(-\infty,0]$. Suppose that $G_{L_n}\le F_n\le B_{L_n}$. By Lemmas~\ref{lem:basic}, \ref{lem:upper} and \ref{lem:lower},
+\[
+ G_{L_{n+1}}\le TG_{L_n}\le TF_n=F_{n+1}\le TB_{L_n}\le B_{L_{n+1}} .
+\]
+Hence for all $n\ge0$ and $0<v<1$,
+\begin{equation}\label{eq:sandwich}
+ G_{L_n}\le F_n\le B_{L_n},\qquad B_{L_n}^{-1}(v)\le F_n^{-1}(v)\le G_{L_n}^{-1}(v).
+\end{equation}
+
+\begin{proposition}\leavevmode\phantomsection\label{prop:quant}
+There are constants $C$ and $K$ such that for all $n\ge0$ and $0<t<1$,
+\begin{equation}\label{eq:quant}
+ -C\le F_n^{-1}(t^2)-L_nt+c\log(1+L_nt)\le C-K\log(1-t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\phantomsection\label{def:C}Let $L=L_n$ and $s=Lt$. By \eqref{eq:qu}, $G_L^{-1}(t^2)=g(s)-K\log(1-t)$, and $g(s)=s-c\log(1+s)+O(1)$ uniformly in $s\ge0$. For the lower bound, $B_L^{-1}(t^2)$ is zero when $s\le H$, and otherwise it equals
+\[
+ h^{-1}(s)=\int_H^s\frac{d\sigma}{1+c/\sigma+J/\sigma^2}=s-c\log(1+s)+O(1),
+\]
+since the integrand is $1-c/\sigma+O(\sigma^{-2})$ on $[H,\infty)$. On $0\le s\le H$ the difference between zero and $s-c\log(1+s)$ is bounded. Now use \eqref{eq:sandwich}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We have $\E\log X_n=\int_0^1F_n^{-1}(v)\,dv=\int_0^1F_n^{-1}(t^2)\,2t\,dt$. The function $-2t\log(1-t)$ is integrable on $(0,1)$. Moreover
+\[
+ \int_0^1 2t\,Lt\,dt=\frac{2L}{3},\qquad\int_0^1 2t\log(1+Lt)\,dt=\log L+O(1)\quad(L\ge1),
+\]
+the second because $\log(1+Lt)=\log L+\log(t+1/L)$, where $t\le t+1/L\le2$ and $t\log t$ is integrable. By Proposition~\ref{prop:quant},
+\[
+ \E\log X_n=\frac{2}{3}L_n-c\log L_n+O(1).
+\]
+Finally $L_n=\sqrt{2Zn}+O(n^{-1/2})$ and $\log L_n=\frac12\log n+O(1)$. Since $\frac23\sqrt{2Z}=\frac{2\pi}{3\sqrt3}$ and $\frac c2=\frac{\zeta(3)}{2Z}=\frac{3\zeta(3)}{\pi^2}$, this is \eqref{eq:main}.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\emph{The remainder.} Does $\E\log X_n-\frac{2\pi}{3\sqrt3}\sqrt n+\frac{3\zeta(3)}{\pi^2}\log n$ converge as $n\to\infty$? If so, what is its limit?
+
+\emph{Quantiles.} For fixed $t\in(0,1)$, does $F_n^{-1}(t^2)-L_nt+c\log L_n$ converge, and what is the limit as a function of $t$? Proposition~\ref{prop:quant} shows only that it is bounded in $n$.
+
+\emph{The upper edge.} The term $-K\log(1-t)$ in \eqref{eq:quant} cannot be replaced by a constant independent of $n$ and $t$: since $\Prob(X_n=2^n)>0$, we have $F_n^{-1}(v)=n\log2$ for $v$ close enough to one, while $L_n$ is of order $\sqrt n$. What is the correct size of the error as a function of $n$ and $1-t$ when $t$ is close to one?
+
+\leavevmode\phantomsection\label{def:leaves}\emph{Leaf laws.} Both operations are nondecreasing and homogeneous of degree one. Hence if the leaf values are independent of the choices of operation and lie in an interval $[\lambda_1,\lambda_2]$ with $0<\lambda_1\le\lambda_2<\infty$, the root value lies between $\lambda_1$ and $\lambda_2$ times the value with unit leaves, and \eqref{eq:main} holds unchanged. For which unbounded leaf laws, or laws with mass near zero, does the same expansion hold? When the leaves can vanish or be infinite, the leading term already depends on the probability of a finite positive value \cite[Corollary 3]{morfe}.
+
+\emph{Other recursions.} What is the next term for the other recursions of \cite{morfe,cds}, in particular for the effective resistance of the critical series--parallel graph, where the leading scale is $n^{1/3}$?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check\_identity.py} are at \url{https://github.com/yspennstate/min-plus-recursion-second-term}. No data set is used. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude Sonnet 5.6 (Anthropic) re-derived the proofs in a separate session, checked the references and prepared the final text. Before that text was written, another Claude Sonnet 5.6 session had read the first draft critically. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ac} A. Auffinger and D. Cable. Pemantle's min-plus binary tree. \arx{1709.07849}, 2017.
+\bibitem{cdds} X. Chen, B. Derrida, T. Duquesne and Z. Shi. The distance on the slightly supercritical random series--parallel graph. \emph{Adv. Appl. Probab.} 58 (2026), 80--121. \doi{10.1017/apr.2025.10023}.
+\bibitem{cds} X. Chen, T. Duquesne and Z. Shi. Hipster random walks, random series-parallel graphs and random homogeneous systems. \arx{2511.16880v2}, 2026.
+\bibitem{m} J. R. G. Mendon\c ca. Finite-depth scaling and an exact Bernoulli-leaf identity for the min-plus process on the binary tree. \arx{2608.12295}, 2026.
+\bibitem{morfe} P. S. Morfe. Analysis of a class of recursive distributional equations including the resistance of the series-parallel graph. \arx{2511.11036v3}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$X_n,X_{n+1}$, $n$, $X_0=1$ & Value of the recursion after $n$ and after $n+1$ steps, started from the unit value. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$A,B$ & Independent copies of $X_n$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$\Prob,\E$ & Probability and expectation. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:prob]{p.~\pageref*{def:prob}}}\\[5pt]
+$\log$ & Natural logarithm, the convention for all logarithms. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:prob]{p.~\pageref*{def:prob}}}\\[5pt]
+$\zeta(q)$ & Riemann zeta function at a real argument $q>1$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\\[5pt]
+$D_n(1/2)$ & Terminal distance in the critical random series--parallel graph, with the same law as $X_n$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:distance]{p.~\pageref*{def:distance}}}\\[5pt]
+$D_n(p)$, $p$ (Introduction) & Terminal distance in the random series--parallel graph, and its series probability. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:seriesp]{p.~\pageref*{def:seriesp}}}\\[5pt]
+$\mathrm{Beta}(2,1)$ & Law on $[0,1]$ with distribution function $t^2$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\[5pt]
+$O(\cdot)$ & A term bounded in absolute value by a constant multiple of the argument, uniformly in the variables. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:bigo]{p.~\pageref*{def:bigo}}}\\[5pt]
+$\R,y$ & The real line and the argument of a distribution function. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\[5pt]
+$F_n$ & Distribution function of $\log X_n$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\[5pt]
+$F,G$ & Generic distribution functions on the real line. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[lem:basic]{p.~\pageref*{lem:basic}}}\\[5pt]
+$T$ & One step of the recursion acting on distribution functions. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$U,V$ & Independent inputs on the logarithmic scale. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$F^{-1}(v)$ & Quantile function of $F$ at level $v$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:quant]{p.~\pageref*{def:quant}}}\\[5pt]
+Order preservation & $F\le G$ implies $TF\le TG$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[lem:basic]{p.~\pageref*{lem:basic}}}\\[5pt]
+$\ind$ & Indicator of an event or condition. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:ind]{p.~\pageref*{def:ind}}}\\[5pt]
+$f$ & Density of an absolutely continuous distribution function $F$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:density]{p.~\pageref*{def:density}}}\\[5pt]
+$\D,a,b$ & Threshold region and its coordinates. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:region]{p.~\pageref*{def:region}}}\\[5pt]
+$Z,|\D|$ & Area of the region, equal to $\zeta(2)$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:region]{p.~\pageref*{def:region}}}\\[5pt]
+$\avg{\phi}$ & Uniform average of $\phi(a,b)$ over $\D$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:region]{p.~\pageref*{def:region}}}\\[5pt]
+$w(a)$ & Length of the section of $\D$ at $a$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[lem:region]{p.~\pageref*{lem:region}}}\\[5pt]
+$c$ & Mean of $a$ over $\D$, equal to $\zeta(3)/\zeta(2)$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[lem:region]{p.~\pageref*{lem:region}}}\\[5pt]
+$\eta$ & Exponent in the exponential moment bound. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[lem:region]{p.~\pageref*{lem:region}}}\\[5pt]
+$i,j$ & Moment order and summation index in the integrals of $w$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:ij]{p.~\pageref*{def:ij}}}\\[5pt]
+$L,L_+$ & Scale parameter and next scale. On a scale, the subscript plus does not denote a positive part. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:scale]{p.~\pageref*{def:scale}}}\\[5pt]
+$t$ & Square root of the quantile level. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:scale]{p.~\pageref*{def:scale}}}\\[5pt]
+$x_+$ & Positive part $\max(x,0)$. & \hyperref[sec:threshold]{\S\ref*{sec:threshold}} & \mbox{\hyperref[def:pos]{p.~\pageref*{def:pos}}}\\[5pt]
+$g,u,m$ & Main part of the upper quantile function, its derivative $u=g'$, and $m=s/u$. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\[5pt]
+$D$ & Positive offset parameter in the upper quantile function. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\[5pt]
+$D_0$ & Threshold for the offset beyond which the second moment bound holds. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[lem:moment]{p.~\pageref*{lem:moment}}}\\[5pt]
+$\|\phi\|,\rho(s)$ & Root mean square over $\D$, and the function $s-\|(s-a)_+\|$. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:norm]{p.~\pageref*{def:norm}}}\\[5pt]
+$G_L,K$ & Comparison law for the upper bound on the mean and its tail constant. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\[5pt]
+$s$ & Coordinate attached to the level $s^2/L^2$, as in $s=Lt$. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\[5pt]
+$L_0$ & Scale beyond which the upper comparison holds. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[lem:upper]{p.~\pageref*{lem:upper}}}\\[5pt]
+$k,d,p$ & The ratios $K/(L-s)$ and $u/(u+k)$, and the complement $1-d$. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:kdp]{p.~\pageref*{def:kdp}}}\\[5pt]
+$\partial_y,\partial_L,f_L$ & Partial derivatives and the density of $G_L$. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:kdp]{p.~\pageref*{def:kdp}}}\\[5pt]
+Subscript $a$, as in $s_a,k_a,d_a$ & Quantity evaluated at $y-a$ instead of $y$. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:shift]{p.~\pageref*{def:shift}}}\\[5pt]
+$\alpha,\beta,\Pi$ & Factors at least one and the product of the two positive parts. & \hyperref[sec:upper]{\S\ref*{sec:upper}} & \mbox{\hyperref[def:ab]{p.~\pageref*{def:ab}}}\\[5pt]
+$J,H$ & Parameter and initial height in the lower comparison. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[5pt]
+$h,M(s)$ & Height function and the expression $s+c+J/s$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[5pt]
+$B_L,b_L$ & Comparison law for the lower bound on the mean and its upper endpoint. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:B]{p.~\pageref*{def:B}}}\\[5pt]
+$C_0$ & Moment constant $32\avg{a+a^2}$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
+$\delta,P_\delta$ & Width of a strip and the fraction of $\D$ with $\min(a,b)<\delta$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
+$C_1$ & Constant in the strip bound. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
+$C_2,z$ & Supremum constant and a local real variable, first used in that supremum. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:ctwo]{p.~\pageref*{def:ctwo}}}\\[5pt]
+$\widetilde B_L,\widetilde U$ & Continuous extension of $B_L$ and a variable with that law. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:tilde]{p.~\pageref*{def:tilde}}}\\[5pt]
+$R$ & The product $hh'$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\[5pt]
+$x,v,\Lambda_s(v)$ & Base point, backward shift and the bound on the loss over that shift. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:claim]{p.~\pageref*{def:claim}}}\\[5pt]
+$z_1,z_2$ & Nonnegative numbers in the product inequality. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:zz]{p.~\pageref*{def:zz}}}\\[5pt]
+$L_n,L_{n+1}$ & Scale at depth $n$, equal to $\sqrt{H^2+2Zn}$, and at the next depth. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[def:Ln]{p.~\pageref*{def:Ln}}}\\[5pt]
+Comparison sandwich, $G_{L_n},B_{L_n}$ & Lower and upper comparison laws that enclose $F_n$ at every depth. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[def:sandwich]{p.~\pageref*{def:sandwich}}}\\[5pt]
+$C$ & Constant in the quantile estimate. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[prop:quant]{p.~\pageref*{prop:quant}}}\\[5pt]
+$\sigma$ & Integration variable in the formula for the inverse of $h$. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[def:C]{p.~\pageref*{def:C}}}\\[5pt]
+$\lambda_1,\lambda_2$ & Bounds on general leaf values. & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[def:leaves]{p.~\pageref*{def:leaves}}}\\[5pt]
+\bottomrule
+\end{longtable}
+\end{document}
