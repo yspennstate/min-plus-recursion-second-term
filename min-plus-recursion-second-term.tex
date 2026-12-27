@@ -30,11 +30,11 @@ Let $X_0=1$ and let $X_{n+1}$ be the sum or the minimum, with probability one ha
 \[
  \E\log X_n=\frac{2\pi}{3\sqrt3}\sqrt n-\frac{3\zeta(3)}{\pi^2}\log n+O(1),
 \]
-where $\zeta$ is the Riemann zeta function. The proof compares the distribution functions of $\log X_n$ from both sides with explicit families that are moved by one step of the recursion in a controlled way. It also gives the quantiles of $\log X_n$ with the same logarithmic correction, up to an error that is uniform in $n$.
+where $\zeta$ is the Riemann zeta function. The proof compares the distribution functions of $\log X_n$ from both sides with explicit families that are moved by one step of the recursion in a controlled way. It also gives the quantiles of $\log X_n$ with the same logarithmic correction, with an error bounded uniformly in depth by an integrable function of the quantile level.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-\leavevmode\phantomsection\label{def:model}Let $X_0=1$. Given the law of $X_n$, take two independent copies $A$ and $B$ of $X_n$ and let $X_{n+1}$ be $A+B$ or $\min(A,B)$ with probability $1/2$ each, the choice being independent of $(A,B)$. \phantomsection\label{def:prob}We write $\Prob$ for probability and $\E$ for expectation. All logarithms are natural. \phantomsection\label{def:zeta}For $q>1$ we write $\zeta(q)=\sum_{j\ge1}j^{-q}$.
+\leavevmode\phantomsection\label{def:model}Let $X_0=1$. Given the law of $X_n$, take two independent copies $A$ and $B$ of $X_n$ and let $X_{n+1}$ be $A+B$ or $\min(A,B)$ with probability $1/2$ each, the choice being independent of $(A,B)$. \phantomsection\label{def:prob}We write $\Prob$ for probability and $\E$ for expectation. We use $\log$ for the natural logarithm. \phantomsection\label{def:zeta}For $q>1$ we write $\zeta(q)=\sum_{j\ge1}j^{-q}$.
 
 This is the value at the root of a binary tree of depth $n$ whose leaves carry the value one and whose internal vertices carry independent fair choices between addition and minimum. \phantomsection\label{def:distance}It also has the law of the graph distance $D_n(1/2)$ between the two terminals of the critical random series--parallel graph of Hambly and Jordan, see \cite[(1.1)]{cdds}. Auffinger and Cable \cite[Theorem 1]{ac} studied the problem, which they attribute to Pemantle, and proved that
 \[
@@ -65,9 +65,9 @@ As $n\to\infty$,
 so the first correction to the normalized mean is of order $n^{-1/2}\log n$, and it is negative. The three extrapolation forms compared in \cite[Table 7]{m} contain no logarithmic term.
 
 \subsection*{Relation to earlier work}
-The argument of \cite{ac} rests on the monotonicity of the recursion for distribution functions and on explicit super- and subsolutions. Morfe \cite{morfe} treats a general class of such recursions by showing convergence of rescaled distribution functions to viscosity solutions of a limiting equation. In particular, \cite[Corollary 3]{morfe} extends the limit law above to general initial laws. Chen, Duquesne and Shi \cite{cds} treat a general class of homogeneous recursions, including the effective resistance of the critical series--parallel graph, where the scale is $n^{1/3}$. \phantomsection\label{def:seriesp}Away from criticality, Chen, Derrida, Duquesne and Shi \cite[Theorem 1]{cdds} showed that for series probability $p>1/2$ the exponential growth rate of $\E D_n(p)$ behaves like $\sqrt{\zeta(2)(p-1/2)}$ as $p\downarrow1/2$.
+The argument of \cite{ac} rests on the monotonicity of the recursion for distribution functions and on explicit super- and subsolutions. Morfe \cite{morfe} treats a general class of such recursions by showing convergence of rescaled distribution functions to viscosity solutions of a limiting equation. In particular, \cite[Corollary 3]{morfe} gives the same limit law for arbitrary almost surely finite, strictly positive initial values. Chen, Duquesne and Shi \cite{cds} treat a general class of homogeneous recursions, including the effective resistance of the critical series--parallel graph, where the scale is $n^{1/3}$. \phantomsection\label{def:seriesp}Away from criticality, Chen, Derrida, Duquesne and Shi \cite[Theorem 1]{cdds} showed that for series probability $p>1/2$ the exponential growth rate of $\E D_n(p)$ behaves like $\sqrt{\zeta(2)(p-1/2)}$ as $p\downarrow1/2$.
 
-The formal small-gradient expansion in \cite[(15)]{morfe} has a term proportional to the gradient squared, followed by a term involving the second derivative. For the present recursion, expanding \eqref{eq:integral} in the same way gives formally $F-TF=(\zeta(2)/2)f^2-\zeta(3)ff'+\cdots$ for a smooth density $f=F'$, and these are the two constants behind \eqref{eq:main}. The limit theorems quoted above concern the order $n^{1/2}$. To obtain \eqref{eq:main} we need comparison functions whose quantiles are accurate to a bounded error, including near the two ends of their supports.
+The formal small-gradient expansion in \cite[(15)]{morfe} has a term proportional to the gradient squared, followed by a term involving the second derivative. For the present recursion, expanding \eqref{eq:integral} in the same way gives formally $F-TF=(\zeta(2)/2)f^2-\zeta(3)ff'+\cdots$ for a smooth density $f=F'$, and these are the two constants behind \eqref{eq:main}. For the critical min-plus recursion the limit law describes the scale $n^{1/2}$. To obtain \eqref{eq:main} we bound the quantile error at level $t^2$ uniformly in $n$ by a function of $t$ integrable against $2t\,dt$. The upper bound grows logarithmically as $t\uparrow1$.
 
 \subsection*{The idea of the proof}
 Let $T$ be the map that sends the distribution function of $\log X_n$ to that of $\log X_{n+1}$. It preserves the pointwise order, and $F-TF$ is given by an integral over the region where $a,b\ge0$ and $e^{-a}+e^{-b}>1$. Its area is $\zeta(2)$, and the mean of $a$ over it is $c=\zeta(3)/\zeta(2)$. We look for distribution functions indexed by a scale $L$ whose value at the quantile level $t^2$ is attained near the point $s=Lt$ in a suitable coordinate, and for which one application of $T$ changes $L^2$ into $L^2+2\zeta(2)$. Choosing the density at this point proportional to $s+c$ cancels the first-order effect of the shifts $a$ and $b$. A density $2(s+c)/L^2$ at the level $s^2/L^2$ means that the quantile $y$ satisfies $dy/ds=s/(s+c)$, so that $y=s-c\log s+O(1)$. Averaging over $t$ turns $s$ into $2L/3$ and $c\log s$ into $c\log L$, up to bounded terms. The work lies in making two such families satisfy exact one-sided inequalities: one needs an exponential upper tail (Section~\ref{sec:upper}), the other an atom at zero and a control of the region near the upper end of its support (Section~\ref{sec:lower}). Section~\ref{sec:proof} integrates the resulting quantile bounds.
@@ -87,7 +87,7 @@ If $F\le G$, then $F^{-1}\ge G^{-1}$. Apply both quantile functions to the same 
 \leavevmode\phantomsection\label{def:ind}For \eqref{eq:drop}, note that $\ind\{\min(U,V)\le y\}+\ind\{\max(U,V)\le y\}=\ind\{U\le y\}+\ind\{V\le y\}$, where $\ind$ denotes an indicator. Hence $\frac12\Prob\{\min(U,V)\le y\}+\frac12\Prob\{\max(U,V)\le y\}=F(y)$. The event $\{\log(e^U+e^V)\le y\}$ is the part of $\{\max(U,V)\le y\}$ on which $e^{U-y}+e^{V-y}\le1$. Subtracting gives \eqref{eq:drop}, with or without atoms.
 \end{proof}
 
-For integer thresholds and $n\le 8$, the identity \eqref{eq:drop} applied to $F_n$ is also confirmed in exact integer arithmetic by the accompanying script \texttt{code/check\_identity.py}. The proofs do not use this computation.
+The script \texttt{code/check\_identity.py} verifies the equivalent formula for $\Prob(X_{n+1}\le k)$ in exact integer arithmetic for $0\le n\le7$ and every integer $0\le k\le2^{n+1}$. The proofs do not use this computation.
 
 \leavevmode\phantomsection\label{def:region}Put
 \[
@@ -111,7 +111,7 @@ Moreover $Z=\zeta(2)=\pi^2/6$,
 and $\avg{e^{\eta(a+b)}}<\infty$ for $0\le\eta<1/2$.
 \end{lemma}
 \begin{proof}
-The description of the section is immediate. \phantomsection\label{def:ij}Since the terms are nonnegative, $\int_0^\infty a^iw(a)\,da=\sum_{j\ge1}j^{-1}\int_0^\infty a^ie^{-ja}\,da=i!\,\zeta(i+2)$ for $i=0,1,2$. This gives $Z$, $c$ and $\avg{a^2}$, and the bound $c<1$ follows from $\zeta(3)<\zeta(2)$. By the Cauchy--Schwarz inequality and symmetry, $\avg{e^{\eta(a+b)}}\le\avg{e^{2\eta a}}=Z^{-1}\int_0^\infty e^{2\eta a}w(a)\,da$. The function $w$ has an integrable singularity at zero and $w(a)=O(e^{-a})$ at infinity, so the integral is finite when $2\eta<1$.
+The section follows directly from its defining inequality. \phantomsection\label{def:ij}Since the terms are nonnegative, $\int_0^\infty a^iw(a)\,da=\sum_{j\ge1}j^{-1}\int_0^\infty a^ie^{-ja}\,da=i!\,\zeta(i+2)$ for $i=0,1,2$. This gives $Z$, $c$ and $\avg{a^2}$, and the bound $c<1$ follows from $\zeta(3)<\zeta(2)$. By the Cauchy--Schwarz inequality and symmetry, $\avg{e^{\eta(a+b)}}\le\avg{e^{2\eta a}}=Z^{-1}\int_0^\infty e^{2\eta a}w(a)\,da$. The function $w$ has an integrable singularity at zero and $w(a)=O(e^{-a})$ at infinity, so the integral is finite when $2\eta<1$.
 \end{proof}
 
 \leavevmode\phantomsection\label{def:scale}Throughout, $L>0$ is a scale parameter, $L_+=\sqrt{L^2+2Z}$ is the next scale, and $t\in(0,1)$ parametrizes the quantile level $t^2$. \phantomsection\label{def:pos}We write $x_+=\max(x,0)$. Note the identity
@@ -328,7 +328,7 @@ Finally $L_n=\sqrt{2Zn}+O(n^{-1/2})$ and $\log L_n=\frac12\log n+O(1)$. Since $\
 
 \emph{The upper edge.} The term $-K\log(1-t)$ in \eqref{eq:quant} cannot be replaced by a constant independent of $n$ and $t$: since $\Prob(X_n=2^n)>0$, we have $F_n^{-1}(v)=n\log2$ for $v$ close enough to one, while $L_n$ is of order $\sqrt n$. What is the correct size of the error as a function of $n$ and $1-t$ when $t$ is close to one?
 
-\leavevmode\phantomsection\label{def:leaves}\emph{Leaf laws.} Both operations are nondecreasing and homogeneous of degree one. Hence if the leaf values are independent of the choices of operation and lie in an interval $[\lambda_1,\lambda_2]$ with $0<\lambda_1\le\lambda_2<\infty$, the root value lies between $\lambda_1$ and $\lambda_2$ times the value with unit leaves, and \eqref{eq:main} holds unchanged. For which unbounded leaf laws, or laws with mass near zero, does the same expansion hold? When the leaves can vanish or be infinite, the leading term already depends on the probability of a finite positive value \cite[Corollary 3]{morfe}.
+\leavevmode\phantomsection\label{def:leaves}\emph{Leaf laws.} Both operations are nondecreasing and homogeneous of degree one. Hence if the leaf values are independent of the choices of operation and lie in an interval $[\lambda_1,\lambda_2]$ with $0<\lambda_1\le\lambda_2<\infty$, the root value lies between $\lambda_1$ and $\lambda_2$ times the value with unit leaves, and \eqref{eq:main} holds unchanged. For which unbounded leaf laws, or laws with mass near zero, does the same expansion hold? \phantomsection\label{def:mass}For independent identically distributed leaves taking values in $[0,\infty]$, let $q=\Prob(0<X_0<\infty)>0$. By \cite[Corollary 3]{morfe}, $\Prob(0<X_n<\infty)=q$ and, conditional on this event, $\log X_n/\sqrt{\pi^2 q n/3}$ converges in distribution to $\mathrm{Beta}(2,1)$. With mass at zero or infinity the unconditional logarithmic mean need not be finite or even defined.
 
 \emph{Other recursions.} What is the next term for the other recursions of \cite{morfe,cds}, in particular for the effective resistance of the critical series--parallel graph, where the leading scale is $n^{1/3}$?
 
@@ -364,7 +364,7 @@ The author set the research direction. The author takes full responsibility for 
 \section*{Table of notation}\phantomsection\label{sec:notation}
 \small
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.17}
+\renewcommand{\arraystretch}{1.08}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
 \toprule
 Symbol or convention & Meaning & Section & Definition\\
@@ -412,11 +412,11 @@ $\alpha,\beta,\Pi$ & Factors at least one and the product of the two positive pa
 $J,H$ & Parameter and initial height in the lower comparison. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[5pt]
 $h,M(s)$ & Height function and the expression $s+c+J/s$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[5pt]
 $B_L,b_L$ & Comparison law for the lower bound on the mean and its upper endpoint. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:B]{p.~\pageref*{def:B}}}\\[5pt]
-$C_0$ & Moment constant $32\avg{a+a^2}$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
+$C_0$ & Moment constant $32\langle a+a^2\rangle$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
 $\delta,P_\delta$ & Width of a strip and the fraction of $\D$ with $\min(a,b)<\delta$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
 $C_1$ & Constant in the strip bound. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:constants]{p.~\pageref*{def:constants}}}\\[5pt]
 $C_2,z$ & Supremum constant and a local real variable, first used in that supremum. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:ctwo]{p.~\pageref*{def:ctwo}}}\\[5pt]
-$\widetilde B_L,\widetilde U$ & Continuous extension of $B_L$ and a variable with that law. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:tilde]{p.~\pageref*{def:tilde}}}\\[5pt]
+$\tilde B_L,\tilde U$ & Continuous extension of $B_L$ and a variable with that law. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:tilde]{p.~\pageref*{def:tilde}}}\\[5pt]
 $R$ & The product $hh'$. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\[5pt]
 $x,v,\Lambda_s(v)$ & Base point, backward shift and the bound on the loss over that shift. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:claim]{p.~\pageref*{def:claim}}}\\[5pt]
 $z_1,z_2$ & Nonnegative numbers in the product inequality. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \mbox{\hyperref[def:zz]{p.~\pageref*{def:zz}}}\\[5pt]
@@ -425,6 +425,7 @@ Comparison sandwich, $G_{L_n},B_{L_n}$ & Lower and upper comparison laws that en
 $C$ & Constant in the quantile estimate. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[prop:quant]{p.~\pageref*{prop:quant}}}\\[5pt]
 $\sigma$ & Integration variable in the formula for the inverse of $h$. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \mbox{\hyperref[def:C]{p.~\pageref*{def:C}}}\\[5pt]
 $\lambda_1,\lambda_2$ & Bounds on general leaf values. & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[def:leaves]{p.~\pageref*{def:leaves}}}\\[5pt]
+$q$ (leaf laws) & Probability that a leaf is strictly positive and finite, preserved at every depth. & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[def:mass]{p.~\pageref*{def:mass}}}\\[5pt]
 \bottomrule
 \end{longtable}
 \end{document}
